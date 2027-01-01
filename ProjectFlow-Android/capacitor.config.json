@@ -1,0 +1,12 @@
+{
+  "appId": "id.co.atap.projectflow.live",
+  "appName": "ProjectFlow",
+  "webDir": "www",
+  "server": {
+    "url": "https://projectflow.aptek.workers.dev/",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

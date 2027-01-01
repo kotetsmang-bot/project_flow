@@ -1,0 +1,604 @@
+{
+  "sheets": {
+    "Users": {
+      "headers": [
+        "id",
+        "username",
+        "fullName",
+        "email",
+        "role",
+        "avatar",
+        "department",
+        "position",
+        "phone",
+        "status",
+        "createdAt",
+        "additionalRoles"
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "exclude": [
+        "password"
+      ]
+    },
+    "Projects": {
+      "headers": [
+        "id",
+        "name",
+        "description",
+        "startDate",
+        "endDate",
+        "status",
+        "priority",
+        "manager",
+        "members",
+        "progress",
+        "color",
+        "createdAt",
+        "customerName",
+        "contractNumber",
+        "clientPic",
+        "sponsor",
+        "supervisor",
+        "requestedBudget",
+        "requiredResources",
+        "closedAt",
+        "preArchiveStatus"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Tasks": {
+      "headers": [
+        "id",
+        "projectId",
+        "title",
+        "description",
+        "assignedTo",
+        "status",
+        "priority",
+        "dueDate",
+        "startDate",
+        "createdAt",
+        "completionNote",
+        "evidenceUrl",
+        "evidenceFileId",
+        "evidenceFileName",
+        "evidenceMimeType",
+        "evidenceFileUrl",
+        "evidencePreviewUrl",
+        "taskType",
+        "milestone",
+        "progress",
+        "updatedAt",
+        "coordinator",
+        "approvedBy",
+        "approvedAt",
+        "approvalNote",
+        "approvalEvidenceUrl",
+        "approvalEvidenceFileId",
+        "approvalEvidenceFileName",
+        "approvalEvidenceMimeType",
+        "approvalEvidenceFileUrl",
+        "approvalEvidencePreviewUrl"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Subtasks": {
+      "headers": [
+        "id",
+        "taskId",
+        "text",
+        "isCompleted",
+        "createdAt",
+        "parentSubtaskId",
+        "assignedTo",
+        "progress",
+        "updatedAt",
+        "weight",
+        "startDate",
+        "dueDate",
+        "evidenceUrl",
+        "evidenceFileId",
+        "evidenceFileName",
+        "evidenceMimeType",
+        "evidencePreviewUrl"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Comments": {
+      "headers": [
+        "id",
+        "taskId",
+        "userId",
+        "comment",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Activity": {
+      "headers": [
+        "id",
+        "userId",
+        "action",
+        "entity",
+        "entityId",
+        "details",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Approvals": {
+      "headers": [
+        "id",
+        "projectId",
+        "requestType",
+        "title",
+        "description",
+        "requestedAmount",
+        "requestedResources",
+        "requestedBy",
+        "status",
+        "decisionBy",
+        "decisionAt",
+        "decisionComment",
+        "linkedRecordId",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "RoleMenuPermissions": {
+      "headers": [
+        "role",
+        "module",
+        "enabled",
+        "updatedBy",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "role",
+        "module"
+      ]
+    },
+    "Issues": {
+      "headers": [
+        "id",
+        "projectId",
+        "recordType",
+        "title",
+        "description",
+        "impact",
+        "probability",
+        "owner",
+        "dueDate",
+        "status",
+        "mitigation",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Documents": {
+      "headers": [
+        "id",
+        "projectId",
+        "category",
+        "title",
+        "revision",
+        "fileId",
+        "fileName",
+        "mimeType",
+        "fileUrl",
+        "owner",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "updatedAt",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "Materials": {
+      "headers": [
+        "id",
+        "requestGroupId",
+        "projectId",
+        "taskId",
+        "subtaskId",
+        "taskTitle",
+        "subtaskTitle",
+        "jobOrderId",
+        "jobOrderNo",
+        "jobOrderTitle",
+        "itemType",
+        "itemCode",
+        "itemName",
+        "quantity",
+        "unit",
+        "requiredDate",
+        "estimatedCost",
+        "purchaseReference",
+        "supplier",
+        "status",
+        "warehouseStatus",
+        "warehouseAvailableQuantity",
+        "purchaseQuantity",
+        "warehouseNote",
+        "confirmedBy",
+        "confirmedAt",
+        "coordinatorApprovedBy",
+        "coordinatorApprovedAt",
+        "coordinatorApprovalNote",
+        "supervisorApprovedBy",
+        "supervisorApprovedAt",
+        "supervisorApprovalNote",
+        "approvalRejectionBy",
+        "approvalRejectionAt",
+        "approvalRejectionNote",
+        "purchaseRequestApprovedBy",
+        "purchaseRequestApprovedAt",
+        "purchaseRequestReference",
+        "provisionalPurchaseRequestReference",
+        "toolIssuedQuantity",
+        "toolReturnedQuantity",
+        "toolLoanStatus",
+        "toolIssuedBy",
+        "toolIssuedAt",
+        "toolReturnedBy",
+        "toolReturnedAt",
+        "toolReturnCondition",
+        "toolReturnNote",
+        "purchaseVerificationStatus",
+        "supervisorVerifiedBy",
+        "supervisorVerifiedAt",
+        "supervisorVerificationNote",
+        "coordinatorVerifiedBy",
+        "coordinatorVerifiedAt",
+        "coordinatorVerificationNote",
+        "purchaseOrderReference",
+        "purchaseOrderBy",
+        "purchaseOrderAt",
+        "receivedQuantity",
+        "receivedBy",
+        "receivedAt",
+        "handoverRecipientName",
+        "handoverBy",
+        "handoverAt",
+        "handoverNote",
+        "handoverDocumentReference",
+        "approvalId",
+        "notes",
+        "requestedBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "ToolTransactions": {
+      "headers": [
+        "id",
+        "materialId",
+        "itemName",
+        "itemCode",
+        "unit",
+        "projectId",
+        "jobOrderId",
+        "taskId",
+        "subtaskId",
+        "transactionType",
+        "quantity",
+        "condition",
+        "note",
+        "actorId",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskProgressUpdates": {
+      "headers": [
+        "id",
+        "taskId",
+        "targetType",
+        "targetId",
+        "targetTitle",
+        "requestedProgress",
+        "note",
+        "submittedBy",
+        "submittedByUsername",
+        "supersedesUpdateId",
+        "createdAt",
+        "coordinatorUsername",
+        "supervisorUsername",
+        "approvalRoute",
+        "managerUsername",
+        "workDate",
+        "resultSummary",
+        "issuesAndResolution",
+        "nextPlan"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskProgressEvidence": {
+      "headers": [
+        "id",
+        "updateId",
+        "fileId",
+        "fileName",
+        "mimeType",
+        "fileUrl",
+        "previewUrl",
+        "uploadedBy",
+        "createdAt",
+        "caption"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskProgressReviews": {
+      "headers": [
+        "id",
+        "updateId",
+        "decision",
+        "comment",
+        "reviewedBy",
+        "reviewedByUsername",
+        "createdAt",
+        "stage"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "JobOrders": {
+      "headers": [
+        "id",
+        "jobOrderNo",
+        "title",
+        "description",
+        "scheduledDate",
+        "startTime",
+        "targetTime",
+        "issuedBy",
+        "assignedTo",
+        "approverUsername",
+        "status",
+        "progress",
+        "progressNote",
+        "approvalNote",
+        "createdAt",
+        "updatedAt",
+        "approvedBy",
+        "approvedAt",
+        "finishDate",
+        "priority"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "JobOrderHistory": {
+      "headers": [
+        "id",
+        "jobOrderId",
+        "action",
+        "progress",
+        "note",
+        "actorUsername",
+        "actorName",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "JobOrderEvidence": {
+      "headers": [
+        "id",
+        "jobOrderId",
+        "fileId",
+        "fileName",
+        "mimeType",
+        "fileUrl",
+        "previewUrl",
+        "uploadedBy",
+        "createdAt",
+        "caption"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "RnDIntake": {
+      "headers": [
+        "id",
+        "title",
+        "problemStatement",
+        "benefit",
+        "effortEstimate",
+        "priority",
+        "owner",
+        "status",
+        "decision",
+        "decisionBy",
+        "decisionAt",
+        "decisionComment",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "WeeklyReports": {
+      "headers": [
+        "id",
+        "reportWeekStart",
+        "reportWeekEnd",
+        "projectId",
+        "projectName",
+        "projectManagerSnapshot",
+        "projectSupervisorSnapshot",
+        "projectStatusSnapshot",
+        "projectProgressSnapshot",
+        "projectStartDateSnapshot",
+        "projectEndDateSnapshot",
+        "reporterId",
+        "reporterUsername",
+        "reporterName",
+        "reporterRole",
+        "workItemsSnapshot",
+        "completedThisWeek",
+        "blockers",
+        "evaluationNeeds",
+        "changesAndTroubleshooting",
+        "nextWeekPlan",
+        "status",
+        "submittedAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskWorkReports": {
+      "headers": [
+        "id",
+        "title",
+        "reportDate",
+        "projectId",
+        "projectName",
+        "taskId",
+        "taskTitle",
+        "reporterId",
+        "reporterUsername",
+        "reporterName",
+        "responsibleName",
+        "openingText",
+        "closingText",
+        "itemsSnapshot",
+        "letterheadSnapshot",
+        "templateSnapshot",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskWorkReportLetterheads": {
+      "headers": [
+        "id",
+        "name",
+        "companyName",
+        "subtitle",
+        "address",
+        "contact",
+        "logoFileId",
+        "logoFileName",
+        "logoMimeType",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "TaskWorkReportTemplates": {
+      "headers": [
+        "id",
+        "name",
+        "headerLayout",
+        "pageOrientation",
+        "accentColor",
+        "introHeading",
+        "workHeading",
+        "closingHeading",
+        "picSignatureLabel",
+        "responsibleSignatureLabel",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "FieldForms": {
+      "headers": [
+        "id",
+        "formNo",
+        "formType",
+        "title",
+        "projectId",
+        "projectName",
+        "siteName",
+        "unitName",
+        "equipmentName",
+        "workDate",
+        "workTypesJson",
+        "initialCondition",
+        "activitiesJson",
+        "materialsJson",
+        "inspectionsJson",
+        "conclusion",
+        "workStatus",
+        "statusNote",
+        "technicianId",
+        "technicianUsername",
+        "technicianName",
+        "approverName",
+        "createdAt",
+        "updatedAt",
+        "formDataJson"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    "FieldFormEvidence": {
+      "headers": [
+        "id",
+        "fieldFormId",
+        "fileId",
+        "fileName",
+        "mimeType",
+        "fileUrl",
+        "previewUrl",
+        "photoDate",
+        "caption",
+        "uploadedBy",
+        "createdAt"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    }
+  }
+}

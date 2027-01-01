@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id" data-app-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectFlow · Project Monitor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="monitor.css">
+<script defer src="config.js"></script>
+<script defer src="monitor.js"></script>
+<script defer src="koneksi.js"></script>
+</head><body>
+<div id="publicMonitor" class="public-monitor" data-theme="dark">
+  <header class="public-topbar">
+    <div class="public-brand"><span class="public-brand-icon"><i class="bi bi-kanban"></i></span><span>ProjectFlow<small>Project Monitor</small></span></div>
+    <div class="public-topbar-actions">
+      <div class="text-end"><div id="publicClock" class="public-clock">--:--:--</div><div role="status" id="publicLastRefresh" class="public-last-refresh">Menyiapkan data...</div></div>
+      <button type="button" id="publicThemeToggle" class="public-button" onclick="togglePublicTheme_()" title="Ganti ke mode terang" aria-label="Ganti ke mode terang"><i id="publicThemeIcon" class="bi bi-sun"></i><span id="publicThemeLabel" class="d-none d-md-inline">Terang</span></button>
+      <button type="button" class="public-button" onclick="togglePublicFullscreen_()" title="Layar penuh"><i class="bi bi-fullscreen"></i><span class="d-none d-md-inline">Layar penuh</span></button>
+      <a id="monitorLogin" class="public-button primary" hidden>Masuk</a>
+    </div>
+  </header>
+  <main class="public-main">
+    <div class="public-heading">
+      <div><div class="public-eyebrow">Monitoring Portofolio</div><h1>Proyek Berjalan</h1><p>Progres, penanggung jawab, jadwal, dan tenggat task dalam satu layar.</p></div>
+      <div class="d-flex gap-2"><button type="button" class="public-button" aria-label="Perbarui data" onclick="loadPublicMonitorData_()"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-sm-inline">Perbarui</span></button></div>
+    </div>
+    <section class="public-kpis" aria-label="Ringkasan proyek">
+      <div class="public-kpi"><div class="public-kpi-icon"><i class="bi bi-folder2-open"></i></div><div><div id="publicKpiProjects" class="public-kpi-value">—</div><div class="public-kpi-label">Proyek berjalan</div></div></div>
+      <div class="public-kpi"><div class="public-kpi-icon"><i class="bi bi-list-task"></i></div><div><div id="publicKpiTasks" class="public-kpi-value">—</div><div class="public-kpi-label">Task aktif</div></div></div>
+      <div class="public-kpi"><div class="public-kpi-icon"><i class="bi bi-diagram-3"></i></div><div><div id="publicKpiSubtasks" class="public-kpi-value">—</div><div class="public-kpi-label">Subtask</div></div></div>
+      <div class="public-kpi danger"><div class="public-kpi-icon"><i class="bi bi-exclamation-triangle"></i></div><div><div id="publicKpiLate" class="public-kpi-value">—</div><div class="public-kpi-label">Lewat tenggat</div></div></div>
+    </section>
+    <div class="public-board">
+      <section class="public-panel">
+        <div class="public-panel-header"><div><h2>Portofolio Proyek</h2><small id="publicProjectCountLabel">Memuat proyek...</small></div><label class="public-auto-rotate"><input type="checkbox" id="publicAutoRotate" checked> Ganti otomatis</label></div>
+        <div id="publicProjectList" class="public-project-list"><div class="public-empty"><i class="bi bi-arrow-repeat"></i>Memuat data monitoring...</div></div>
+      </section>
+      <section class="public-panel">
+        <div id="publicProjectFocus"><div class="public-empty"><i class="bi bi-hourglass-split"></i>Menunggu data proyek...</div></div>
+      </section>
+    </div>
+    <section class="public-workload-section" aria-label="Daftar pekerjaan per PIC">
+      <div class="public-panel-header"><div><h2>Daftar Pekerjaan per PIC</h2><small id="publicWorkloadCountLabel">Menyiapkan daftar pekerjaan...</small></div><small>Semua proyek yang dipantau</small></div>
+      <div id="publicWorkloadList" class="public-workload-grid"><div class="public-empty"><i class="bi bi-people"></i>Menunggu data penugasan...</div></div>
+    </section>
+    <section class="public-workload-section" aria-label="Job Order terpantau">
+      <div class="public-panel-header"><div><h2><i class="bi bi-clipboard2-check me-2"></i>Job Order Terpantau</h2><small id="publicJobOrderCountLabel">Menyiapkan jadwal Job Order...</small></div><small>Muncul saat waktu mulai tiba</small></div>
+      <div id="publicJobOrderList" class="public-workload-grid"><div class="public-empty"><i class="bi bi-clock-history"></i>Menunggu jadwal Job Order...</div></div>
+    </section>
+    <footer class="public-monitor-footer"><span>Indikator: <span class="public-health safe">Aman</span> <span class="public-health soon">Mendekati tenggat</span> <span class="public-health late">Terlambat</span> <span class="public-health blocked">Terhambat</span></span><span>Data dari salinan spreadsheet di Supabase.</span></footer>
+  </main>
+</div>
+
+</body></html>
